@@ -1,4 +1,5 @@
-import { User, Code2, Monitor, Globe } from "lucide-react";
+import { Code2, Monitor, Globe } from "lucide-react";
+import profileImg from "@/assets/img1.jpg";
 
 const stats = [
   { icon: Code2, label: "Technologies", value: "20+" },
@@ -13,9 +14,9 @@ const AboutSection = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Photo placeholder */}
           <div className="flex justify-center lg:justify-end">
-            <div className="relative w-72 h-72 lg:w-96 lg:h-96 rounded-2xl bg-muted glow-border overflow-hidden flex items-center justify-center">
-              <User className="w-24 h-24 text-muted-foreground/30" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
+            <div className="relative w-72 h-72 lg:w-96 lg:h-96 rounded-2xl bg-muted glow-border overflow-hidden">
+              <img src={profileImg} alt="Meshack Ezra Mandia" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent" />
             </div>
           </div>
 
