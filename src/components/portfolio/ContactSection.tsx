@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 
 const availability = [
   "Full-Stack Development Projects",
@@ -15,10 +16,31 @@ const availability = [
 
 const ContactSection = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`;
+    const mailtoLink = `mailto:meshackezramandia@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    window.open(mailtoLink, "_blank");
+
     setSubmitted(true);
+    toast({
+      title: "✅ Message Sent!",
+      description: "Your email client has been opened. Please send the composed email.",
+    });
+
+    // Clear form
+    setName("");
+    setEmail("");
+    setSubject("");
+    setMessage("");
+
     setTimeout(() => setSubmitted(false), 3000);
   };
 
@@ -36,29 +58,70 @@ const ContactSection = () => {
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-5 bg-card p-8 rounded-2xl border border-border/50 shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.15)] backdrop-blur-sm transition-all duration-500 hover:shadow-[0_25px_70px_-15px_hsl(var(--primary)/0.25)] hover:-translate-y-1"
+            style={{ perspective: "1000px", transformStyle: "preserve-3d" }}
+          >
             <div className="grid sm:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="name">Name</Label>
-                <Input id="name" placeholder="Your name" required className="mt-1.5 bg-card" />
+              <div className="group">
+                <Label htmlFor="name" className="text-sm font-medium">Name</Label>
+                <Input
+                  id="name"
+                  placeholder="Your name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="mt-1.5 bg-background/50 border-border/50 transition-all duration-300 focus:shadow-[0_0_20px_hsl(var(--primary)/0.15)] focus:-translate-y-0.5"
+                />
               </div>
-              <div>
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="you@example.com" required className="mt-1.5 bg-card" />
+              <div className="group">
+                <Label htmlFor="email" className="text-sm font-medium">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="mt-1.5 bg-background/50 border-border/50 transition-all duration-300 focus:shadow-[0_0_20px_hsl(var(--primary)/0.15)] focus:-translate-y-0.5"
+                />
               </div>
             </div>
             <div>
-              <Label htmlFor="subject">Subject</Label>
-              <Input id="subject" placeholder="Project inquiry" required className="mt-1.5 bg-card" />
+              <Label htmlFor="subject" className="text-sm font-medium">Subject</Label>
+              <Input
+                id="subject"
+                placeholder="Project inquiry"
+                required
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                className="mt-1.5 bg-background/50 border-border/50 transition-all duration-300 focus:shadow-[0_0_20px_hsl(var(--primary)/0.15)] focus:-translate-y-0.5"
+              />
             </div>
             <div>
-              <Label htmlFor="message">Message</Label>
-              <Textarea id="message" placeholder="Tell me about your project..." rows={5} required className="mt-1.5 bg-card" />
+              <Label htmlFor="message" className="text-sm font-medium">Message</Label>
+              <Textarea
+                id="message"
+                placeholder="Tell me about your project..."
+                rows={5}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="mt-1.5 bg-background/50 border-border/50 transition-all duration-300 focus:shadow-[0_0_20px_hsl(var(--primary)/0.15)] focus:-translate-y-0.5"
+              />
             </div>
-            <Button type="submit" size="lg" className="w-full gap-2" disabled={submitted}>
+            <Button
+              type="submit"
+              size="lg"
+              className={`w-full gap-2 transition-all duration-500 shadow-[0_8px_30px_hsl(var(--primary)/0.3)] hover:shadow-[0_12px_40px_hsl(var(--primary)/0.4)] hover:-translate-y-0.5 ${
+                submitted ? "scale-[1.02]" : ""
+              }`}
+              disabled={submitted}
+            >
               {submitted ? (
                 <>
-                  <CheckCircle size={18} /> Sent!
+                  <CheckCircle size={18} className="animate-scale-in" /> Message Sent!
                 </>
               ) : (
                 <>
@@ -70,26 +133,30 @@ const ContactSection = () => {
 
           {/* Info */}
           <div className="space-y-8">
-            <div>
+            <div className="bg-card p-6 rounded-2xl border border-border/50 shadow-[0_10px_40px_-10px_hsl(var(--primary)/0.1)] transition-all duration-300 hover:shadow-[0_15px_50px_-10px_hsl(var(--primary)/0.2)] hover:-translate-y-1">
               <h3 className="text-lg font-semibold text-foreground mb-4">Direct Contact</h3>
               <div className="space-y-3">
                 <a href="mailto:meshackezramandia@gmail.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors">
-                  <Mail size={18} className="text-primary" />
+                  <div className="p-2 rounded-lg bg-primary/10 shadow-[0_4px_15px_hsl(var(--primary)/0.15)]">
+                    <Mail size={18} className="text-primary" />
+                  </div>
                   meshackezramandia@gmail.com
                 </a>
                 <a href="https://wa.me/255789003336" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors">
-                  <Phone size={18} className="text-primary" />
+                  <div className="p-2 rounded-lg bg-primary/10 shadow-[0_4px_15px_hsl(var(--primary)/0.15)]">
+                    <Phone size={18} className="text-primary" />
+                  </div>
                   +255 789 003 336
                 </a>
               </div>
             </div>
 
-            <div>
+            <div className="bg-card p-6 rounded-2xl border border-border/50 shadow-[0_10px_40px_-10px_hsl(var(--primary)/0.1)] transition-all duration-300 hover:shadow-[0_15px_50px_-10px_hsl(var(--primary)/0.2)] hover:-translate-y-1">
               <h3 className="text-lg font-semibold text-foreground mb-4">Available For</h3>
-              <ul className="space-y-2">
+              <ul className="space-y-3">
                 {availability.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                  <li key={item} className="flex items-center gap-3 text-sm text-muted-foreground group">
+                    <div className="w-2 h-2 rounded-full bg-primary shrink-0 shadow-[0_0_8px_hsl(var(--primary)/0.5)] group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.7)] transition-shadow" />
                     {item}
                   </li>
                 ))}
