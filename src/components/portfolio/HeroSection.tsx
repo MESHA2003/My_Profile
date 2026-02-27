@@ -33,7 +33,7 @@ const HeroSection = () => {
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button asChild size="lg" className="gap-2 bg-primary hover:bg-primary/90">
-            <a href="#tech-stack">
+            <a href="#projects">
               <FolderOpen size={18} />
               View Projects
             </a>
