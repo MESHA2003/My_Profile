@@ -22,26 +22,50 @@ const ContactSection = () => {
   const [message, setMessage] = useState("");
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`;
-    const mailtoLink = `mailto:meshackezramandia@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-    window.open(mailtoLink, "_blank");
+    try {
+      const response = await fetch(
+        "https://formsubmit.co/ajax/20c4b0016bd020f7f508371976484513",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            subject,
+            message,
+          }),
+        }
+      );
 
-    setSubmitted(true);
-    toast({
-      title: "✅ Message Sent!",
-      description: "Your email client has been opened. Please send the composed email.",
-    });
+      if (response.ok) {
+        setSubmitted(true);
 
-    // Clear form
-    setName("");
-    setEmail("");
-    setSubject("");
-    setMessage("");
+        toast({
+          title: "✅ Message Sent!",
+          description: "Your message has been delivered successfully.",
+        });
 
-    setTimeout(() => setSubmitted(false), 3000);
+        setName("");
+        setEmail("");
+        setSubject("");
+        setMessage("");
+
+        setTimeout(() => setSubmitted(false), 3000);
+      } else {
+        throw new Error("Failed to send message");
+      }
+    } catch (error) {
+      toast({
+        title: "❌ Error",
+        description: "Something went wrong. Please try again.",
+      });
+    }
   };
 
   return (
@@ -65,7 +89,9 @@ const ContactSection = () => {
           >
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="group">
-                <Label htmlFor="name" className="text-sm font-medium">Name</Label>
+                <Label htmlFor="name" className="text-sm font-medium">
+                  Name
+                </Label>
                 <Input
                   id="name"
                   placeholder="Your name"
@@ -75,8 +101,11 @@ const ContactSection = () => {
                   className="mt-1.5 bg-background/50 border-border/50 transition-all duration-300 focus:shadow-[0_0_20px_hsl(var(--primary)/0.15)] focus:-translate-y-0.5"
                 />
               </div>
+
               <div className="group">
-                <Label htmlFor="email" className="text-sm font-medium">Email</Label>
+                <Label htmlFor="email" className="text-sm font-medium">
+                  Email
+                </Label>
                 <Input
                   id="email"
                   type="email"
@@ -88,8 +117,11 @@ const ContactSection = () => {
                 />
               </div>
             </div>
+
             <div>
-              <Label htmlFor="subject" className="text-sm font-medium">Subject</Label>
+              <Label htmlFor="subject" className="text-sm font-medium">
+                Subject
+              </Label>
               <Input
                 id="subject"
                 placeholder="Project inquiry"
@@ -99,8 +131,11 @@ const ContactSection = () => {
                 className="mt-1.5 bg-background/50 border-border/50 transition-all duration-300 focus:shadow-[0_0_20px_hsl(var(--primary)/0.15)] focus:-translate-y-0.5"
               />
             </div>
+
             <div>
-              <Label htmlFor="message" className="text-sm font-medium">Message</Label>
+              <Label htmlFor="message" className="text-sm font-medium">
+                Message
+              </Label>
               <Textarea
                 id="message"
                 placeholder="Tell me about your project..."
@@ -111,6 +146,7 @@ const ContactSection = () => {
                 className="mt-1.5 bg-background/50 border-border/50 transition-all duration-300 focus:shadow-[0_0_20px_hsl(var(--primary)/0.15)] focus:-translate-y-0.5"
               />
             </div>
+
             <Button
               type="submit"
               size="lg"
@@ -121,11 +157,13 @@ const ContactSection = () => {
             >
               {submitted ? (
                 <>
-                  <CheckCircle size={18} className="animate-scale-in" /> Message Sent!
+                  <CheckCircle size={18} className="animate-scale-in" />
+                  Message Sent!
                 </>
               ) : (
                 <>
-                  <Send size={18} /> Send Message
+                  <Send size={18} />
+                  Send Message
                 </>
               )}
             </Button>
@@ -134,15 +172,26 @@ const ContactSection = () => {
           {/* Info */}
           <div className="space-y-8">
             <div className="bg-card p-6 rounded-2xl border border-border/50 shadow-[0_10px_40px_-10px_hsl(var(--primary)/0.1)] transition-all duration-300 hover:shadow-[0_15px_50px_-10px_hsl(var(--primary)/0.2)] hover:-translate-y-1">
-              <h3 className="text-lg font-semibold text-foreground mb-4">Direct Contact</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-4">
+                Direct Contact
+              </h3>
               <div className="space-y-3">
-                <a href="mailto:meshackezramandia@gmail.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors">
+                <a
+                  href="mailto:meshackezramandia@gmail.com"
+                  className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
                   <div className="p-2 rounded-lg bg-primary/10 shadow-[0_4px_15px_hsl(var(--primary)/0.15)]">
                     <Mail size={18} className="text-primary" />
                   </div>
                   meshackezramandia@gmail.com
                 </a>
-                <a href="https://wa.me/255789003336" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors">
+
+                <a
+                  href="https://wa.me/255789003336"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
                   <div className="p-2 rounded-lg bg-primary/10 shadow-[0_4px_15px_hsl(var(--primary)/0.15)]">
                     <Phone size={18} className="text-primary" />
                   </div>
@@ -152,10 +201,15 @@ const ContactSection = () => {
             </div>
 
             <div className="bg-card p-6 rounded-2xl border border-border/50 shadow-[0_10px_40px_-10px_hsl(var(--primary)/0.1)] transition-all duration-300 hover:shadow-[0_15px_50px_-10px_hsl(var(--primary)/0.2)] hover:-translate-y-1">
-              <h3 className="text-lg font-semibold text-foreground mb-4">Available For</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-4">
+                Available For
+              </h3>
               <ul className="space-y-3">
                 {availability.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm text-muted-foreground group">
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-sm text-muted-foreground group"
+                  >
                     <div className="w-2 h-2 rounded-full bg-primary shrink-0 shadow-[0_0_8px_hsl(var(--primary)/0.5)] group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.7)] transition-shadow" />
                     {item}
                   </li>
